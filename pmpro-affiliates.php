@@ -702,7 +702,7 @@ function pmpro_affiliates_mark_as_paid() {
 	// check the nonce and the user's capability, if either is not valid bail.
 	$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This is the nonce; it is verified on the next line.
 	if ( ! wp_verify_nonce( $nonce, 'pmpro_affiliates_mark_as_paid') || ! current_user_can( 'manage_options' ) ) {
-		return;
+		wp_die( 'error' );
 	}
 
 	$order_id = isset( $_REQUEST['order_id'] ) ? (int) $_REQUEST['order_id'] : 0;
@@ -722,7 +722,7 @@ function pmpro_affiliates_reset_paid_status() {
 	// check the nonce and the user's capability, if either is not valid bail.
 	$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This is the nonce; it is verified on the next line.
 	if ( ! wp_verify_nonce( $nonce, 'pmpro_affiliates_reset_paid_status' ) || ! current_user_can( 'manage_options' ) ) {
-		return;
+		wp_die( 'error' );
 	}
 
 	$order_id = isset( $_REQUEST['order_id'] ) ? (int) $_REQUEST['order_id'] : 0;
