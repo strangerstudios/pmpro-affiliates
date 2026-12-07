@@ -338,7 +338,7 @@ function pmpro_affiliates_report_shortcode( $atts, $content = null, $code = '' )
 										</div> <!-- end pmpro_form_field -->
 										<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_field pmpro_form_field-text' ) ); ?>">
 											<label for="levels_link" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e( 'Membership Levels', 'pmpro-affiliates' ); ?></label>
-											<input id="levels_link" type="text" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_input pmpro_form_input-text' ) ); ?>" readonly value="<?php echo esc_attr( pmpro_url( 'levels' ) ); ?>?pa=<?php echo esc_attr( rawurlencode( $affiliate->code ) ); ?>" />
+											<input id="levels_link" type="text" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_input pmpro_form_input-text' ) ); ?>" readonly value="<?php echo esc_attr( add_query_arg( 'pa', rawurlencode( $affiliate->code ), pmpro_url( 'levels' ) ) ); ?>" />
 										</div> <!-- end pmpro_form_field -->
 										<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_field pmpro_form_field-text' ) ); ?>">
 											<label for="checkout_link" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e( 'Homepage with Campaign Tracking', 'pmpro-affiliates' ); ?></label>
