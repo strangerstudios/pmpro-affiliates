@@ -59,7 +59,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		if ( isset( $_REQUEST['trackingcode'] ) ) {
 			// Allow HTML such as tracking pixels. PMPro core also runs the confirmation message through wp_kses_post().
-			$trackingcode = wp_kses_post( wp_unslash( $_REQUEST['trackingcode'] ) );
+			// Remove script and style blocks first so their contents are not left behind as visible text.
+			$trackingcode = wp_kses_post( preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', wp_unslash( $_REQUEST['trackingcode'] ) ) );
 		}
 
 		if ( isset( $_REQUEST['commissionrate'] ) ) {
@@ -285,7 +286,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<th scope="row" valign="top"><label for="trackingcode"><?php esc_html_e('Tracking Code:', 'pmpro-affiliates'); ?></label></th>
 						<td>
 							<textarea id="trackingcode" name="trackingcode" rows="6" cols="60"><?php if(!empty($trackingcode)) echo esc_textarea(stripslashes($trackingcode));?></textarea>
-							<br /><small><?php echo esc_html( sprintf( esc_html__("(Optional) If you are tracking this %s through another system, you can add HTML/JS code here to run on the confirmation page after checkout. Variables:", 'pmpro-affiliates' ), $pmpro_affiliates_singular_name ) ); ?> !!ORDER_ID!!, !!ORDER_AMOUNT!!, !!LEVEL_NAME!!</small>
+							<br /><small><?php echo esc_html( sprintf( esc_html__("(Optional) If you are tracking this %s through another system, you can add HTML code here, such as an image tracking pixel, to show on the confirmation page after checkout. JavaScript and iframes are removed when saving. Variables:", 'pmpro-affiliates' ), $pmpro_affiliates_singular_name ) ); ?> !!ORDER_ID!!, !!ORDER_AMOUNT!!, !!LEVEL_NAME!!</small>
 						</td>
 					</tr>
 
