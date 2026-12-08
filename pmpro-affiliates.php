@@ -556,6 +556,7 @@ function pmpro_affiliates_discount_code_level( $level ) {
 	}
 
 	// Set the affiliate cookie and 'pa' parameter, unless the cookie is already for this affiliate. That keeps its Sub-ID.
+	// Compare case-insensitively to match the code lookups, which rely on the DB's case-insensitive collation.
 	$cookie_parts = ! empty( $_COOKIE['pmpro_affiliate'] ) ? explode( ',', sanitize_text_field( wp_unslash( $_COOKIE['pmpro_affiliate'] ) ) ) : array( '' );
 	if ( 0 !== strcasecmp( $cookie_parts[0], $level->discount_code ) ) {
 		$_COOKIE['pmpro_affiliate'] = sanitize_text_field( $level->discount_code );
