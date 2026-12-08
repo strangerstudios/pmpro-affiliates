@@ -110,6 +110,7 @@ if ( $report !== 'all' ) {
 
 			/**
 			 * Filter the data for the CSV export.
+			 * Wrap any values you add with pmpro_enclose() so they are quoted and protected against spreadsheet formulas.
 			 *
 			 * @param array $pmpro_affiliate_report_data The data for the CSV export.
 			 * @param object $order The order object.
