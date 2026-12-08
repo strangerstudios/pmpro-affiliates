@@ -61,6 +61,7 @@ if ( ! $can_export ) {
 if ( $report !== 'all' ) {
 	$sql_query .= " AND a.id = '" . esc_sql( $report ) . "' ";
 }
+$sql_query .= " ORDER BY o.timestamp DESC";
 	$affiliate_orders = $wpdb->get_results( $sql_query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Column whitelisted to total/subtotal; report ID escaped with esc_sql() inside quotes.
 
 	// Begin output.
