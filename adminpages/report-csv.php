@@ -111,6 +111,7 @@ $sql_query .= " ORDER BY o.timestamp DESC";
 
 			/**
 			 * Filter the data for the CSV export.
+			 * Wrap any values you add with pmpro_enclose() so they are quoted and protected against spreadsheet formulas.
 			 *
 			 * @param array $pmpro_affiliate_report_data The data for the CSV export.
 			 * @param object $order The order object.
@@ -131,5 +132,10 @@ $sql_query .= " ORDER BY o.timestamp DESC";
 	 * @return string The enclosed string.
 	 */
 	function pmpro_enclose( $s ) {
-		return '"' . str_replace( '"', '\\"', $s ) . '"';
+		$s = (string) $s;
+		// Prefix formula-like values so spreadsheet apps don't run visitor-controlled data (like the Sub-ID) as a formula.
+		if ( ! is_numeric( $s ) && preg_match( '/^[=+\-@\t\r]/', $s ) ) {
+			$s = "'" . $s;
+		}
+		return '"' . str_replace( '"', '""', $s ) . '"';
 	}
