@@ -207,13 +207,19 @@ function pmpro_affiliates_display_orders_table( $args = array() ) {
 				$level = pmpro_getLevel( $order->membership_id );
 				$affiliate_paid = $order->affiliate_paid;
 				
+				// Only users who can change the paid status (manage_options, see the AJAX handlers) get the links.
+				$can_mark_paid = current_user_can( 'manage_options' );
 				if ( $affiliate_paid === '1' ) {
-					$nonce = wp_create_nonce( 'pmpro_affiliates_reset_paid_status' );
 					$affiliate_paid = esc_html__( 'Paid', 'pmpro-affiliates' );
-					$affiliate_paid .= ' [<a class="pmpro_affiliates_reset_paid_status" href="javascript:void(0)" order_id="' . esc_attr( $order->order_id ) . '" _wpnonce="' . esc_attr( $nonce ) . '" title="' . esc_html__( 'Reset Payment Status', 'pmpro-affiliates' ) . '" >x</a>]';
-				} else {
+					if ( $can_mark_paid ) {
+						$nonce = wp_create_nonce( 'pmpro_affiliates_reset_paid_status' );
+						$affiliate_paid .= ' [<a class="pmpro_affiliates_reset_paid_status" href="javascript:void(0)" order_id="' . esc_attr( $order->order_id ) . '" _wpnonce="' . esc_attr( $nonce ) . '" title="' . esc_html__( 'Reset Payment Status', 'pmpro-affiliates' ) . '" >x</a>]';
+					}
+				} elseif ( $can_mark_paid ) {
 					$nonce = wp_create_nonce( 'pmpro_affiliates_mark_as_paid' );
 					$affiliate_paid = '<a class="pmpro_affiliates_mark_as_paid" href="javascript:void(0)" order_id="' . esc_attr( $order->order_id ) . '" _wpnonce="' . esc_attr( $nonce ) . '" title="' . esc_html__( 'Mark as Paid', 'pmpro-affiliates' ) . '" >' . esc_html__( 'Mark as Paid', 'pmpro-affiliates' ) . '</a>';
+				} else {
+					$affiliate_paid = esc_html__( 'Unpaid', 'pmpro-affiliates' );
 				}
 				?>
 				<tr>
