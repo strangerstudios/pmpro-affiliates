@@ -2,8 +2,8 @@
 Contributors: strangerstudios
 Tags: pmpro, paid memberships pro, ecommerce, affiliates
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 0.8.2
+Tested up to: 7.2
+Stable tag: 0.8.3
 
 Create affiliate accounts with unique referrer URLs to track membership checkouts.
 
@@ -45,6 +45,24 @@ Please post it in the issues section of GitHub and we'll fix it as soon as we ca
 Please visit our premium support site at http://www.paidmembershipspro.com for more documentation and our support forums.
 
 == Changelog ==
+= 0.8.3 - 2026-12-08 =
+* SECURITY: Values in the affiliate report CSV export are now escaped so spreadsheet apps don't run them as formulas, and embedded quotes no longer break rows. #91 (@dparker1005)
+* SECURITY: The referral cookie value is now URL-encoded so a Sub-ID can't change the cookie's attributes. Custom scripts that read the `pmpro_affiliate` cookie directly will see special characters percent-encoded. #90 (@dparker1005)
+* ENHANCEMENT: The frontend affiliate report and the report CSV export now list orders newest first. #89 (@dparker1005)
+* ENHANCEMENT: Users who can't change an order's commission paid status now see "Paid" or "Unpaid" instead of links. #83 (@dparker1005)
+* BUG FIX: The affiliate Tracking Code field once again accepts HTML such as tracking pixels. JavaScript and iframes are removed when saving. #82 (@dparker1005)
+* BUG FIX: Fixed the "Mark as Paid" and reset links in the Affiliate panel on the Edit Member page. #83 (@dparker1005)
+* BUG FIX: Checking out again no longer creates a second affiliate for a user who already has one, including one that was disabled. #84 (@dparker1005)
+* BUG FIX: Affiliates created automatically at checkout now use the default commission rate instead of 0%. Affiliates created before this update keep their current rate. #85 (@dparker1005)
+* BUG FIX: Fixed the commission rate column in the affiliate report CSV export. #86 (@dparker1005)
+* BUG FIX: Commission totals no longer include refunded, pending, failed or in-review orders, so they match the orders listed in the report. #87 (@dparker1005)
+* BUG FIX: Copying an affiliate now generates a new code instead of reusing the original's. #88 (@dparker1005)
+* BUG FIX: Sub-IDs containing ', &, ; or + are no longer cut off or changed. #90 (@dparker1005)
+* BUG FIX: The affiliate's matching discount code is now applied when the referral link includes a Sub-ID, and the Sub-ID is kept on the order. #92 (@dparker1005)
+* BUG FIX: Fixed affiliate referral links for codes that contain special characters. #93 (@dparker1005)
+* BUG FIX: Fixed the Membership Levels example link on the frontend affiliate report for sites using plain permalinks. #93 (@dparker1005)
+* BUG FIX: Affiliates can no longer be saved with an empty code or a code already used by another affiliate. #94 (@dparker1005)
+
 = 0.8.2 - 2026-11-19 =
 * BUG FIX: Fixed affiliate order dates sometimes showing the wrong day in the admin orders table, report CSV export and frontend affiliate report. `$order->timestamp` passed to the `pmpro_affiliate_report_extra_cols_body` and `pmpro_affiliate_list_csv_extra_column_data` hooks is now a true UTC Unix timestamp, so format it with `wp_date()`. #80 (@kimcoleman)
 
