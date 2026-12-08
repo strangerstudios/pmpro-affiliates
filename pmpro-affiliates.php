@@ -671,8 +671,8 @@ add_action( 'wp_enqueue_scripts', 'pmpro_affiliates_enqueue_scripts' );
  * Register scripts needed for admin area.
  */
 function pmpro_affiliates_register_scripts_styles() {
-	// Only load script on PMPro affiliates pages.
-	if ( ! isset( $_REQUEST['page'] ) || $_REQUEST['page'] != 'pmpro-affiliates' ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page check for enqueueing assets.
+	// Only load script on PMPro affiliates pages and the Edit Member page (Affiliate panel).
+	if ( ! isset( $_REQUEST['page'] ) || ! in_array( $_REQUEST['page'], array( 'pmpro-affiliates', 'pmpro-member' ), true ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page check for enqueueing assets.
 		return;
 	}
 
@@ -702,7 +702,7 @@ function pmpro_affiliates_mark_as_paid() {
 	// check the nonce and the user's capability, if either is not valid bail.
 	$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This is the nonce; it is verified on the next line.
 	if ( ! wp_verify_nonce( $nonce, 'pmpro_affiliates_mark_as_paid') || ! current_user_can( 'manage_options' ) ) {
-		return;
+		wp_die( 'error' );
 	}
 
 	$order_id = isset( $_REQUEST['order_id'] ) ? (int) $_REQUEST['order_id'] : 0;
@@ -722,7 +722,7 @@ function pmpro_affiliates_reset_paid_status() {
 	// check the nonce and the user's capability, if either is not valid bail.
 	$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This is the nonce; it is verified on the next line.
 	if ( ! wp_verify_nonce( $nonce, 'pmpro_affiliates_reset_paid_status' ) || ! current_user_can( 'manage_options' ) ) {
-		return;
+		wp_die( 'error' );
 	}
 
 	$order_id = isset( $_REQUEST['order_id'] ) ? (int) $_REQUEST['order_id'] : 0;
