@@ -3,7 +3,7 @@ Contributors: strangerstudios
 Tags: pmpro, paid memberships pro, ecommerce, affiliates
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.8.3
+Stable tag: 0.8.4
 
 Create affiliate accounts with unique referrer URLs to track membership checkouts.
 
@@ -45,6 +45,9 @@ Please post it in the issues section of GitHub and we'll fix it as soon as we ca
 Please visit our premium support site at http://www.paidmembershipspro.com for more documentation and our support forums.
 
 == Changelog ==
+= 0.8.4 - 2026-12-09 =
+* ENHANCEMENT: Updated the Affiliates Report block to block API version 3 for compatibility with WordPress 6.9+. #95 (@kimcoleman)
+
 = 0.8.3 - 2026-12-08 =
 * SECURITY: Values in the affiliate report CSV export are now escaped so spreadsheet apps don't run them as formulas, and embedded quotes no longer break rows. #91 (@dparker1005)
 * SECURITY: The referral cookie value is now URL-encoded so a Sub-ID can't change the cookie's attributes. Custom scripts that read the `pmpro_affiliate` cookie directly will see special characters percent-encoded. #90 (@dparker1005)
