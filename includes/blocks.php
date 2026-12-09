@@ -78,12 +78,12 @@ add_action( 'init', 'pmpro_affiliates_register_block_type' );
  * @since 1.2
  */
 function pmpro_affiliates_block_scripts() {
+	$asset = include PMPRO_AFFILIATES_DIR . '/blocks/build/pmpro_affiliates_report/index.asset.php';
 	wp_enqueue_script(
 		'pmpro_affiliates_block_report',
 		plugins_url( 'blocks/build/pmpro_affiliates_report/index.js', __DIR__ ),
-		plugins_url( 'blocks/build/pmpro_affiliates_report/index.asset.php', __DIR__),
-		array( 'wp-blocks', 'wp-element', 'wp-editor', 'wp-components', 'wp-i18n' ),
-		PMPRO_AFFILIATES_VERSION
+		$asset['dependencies'],
+		$asset['version']
 	);
 
 }
