@@ -1,7 +1,7 @@
 === Paid Memberships Pro - Affiliates Add On ===
 Contributors: strangerstudios
 Tags: pmpro, paid memberships pro, ecommerce, affiliates
-Requires at least: 6.0
+Requires at least: 6.6
 Tested up to: 7.2
 Stable tag: 0.9
 
