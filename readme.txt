@@ -3,7 +3,7 @@ Contributors: strangerstudios
 Tags: pmpro, paid memberships pro, ecommerce, affiliates
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.8.4
+Stable tag: 0.9
 
 Create affiliate accounts with unique referrer URLs to track membership checkouts.
 
@@ -45,6 +45,10 @@ Please post it in the issues section of GitHub and we'll fix it as soon as we ca
 Please visit our premium support site at http://www.paidmembershipspro.com for more documentation and our support forums.
 
 == Changelog ==
+
+= 0.9 - 2026-12-14 =
+* FEATURE: Added manual affiliate payouts: payout method and account per affiliate, a preview and confirm payout flow, payout history with reversal, and payout summary and PayPal Mass Pay CSV exports.
+
 = 0.8.4 - 2026-12-09 =
 * ENHANCEMENT: Updated the Affiliates Report block to block API version 3 for compatibility with WordPress 6.9+. #95 (@kimcoleman)
 
