@@ -106,7 +106,7 @@ if ( 'paypal' === $format ) {
 		'affiliate_id',
 		'affiliate_name',
 		'affiliate_code',
-		'payout_email',
+		'payout_account',
 		'payout_method',
 		'amount',
 		'order_count',
