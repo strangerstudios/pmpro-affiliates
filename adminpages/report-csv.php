@@ -43,7 +43,7 @@ if ( ! $can_export ) {
 	die( esc_html__( 'You do not have permissions to perform this action.', 'pmpro-affiliates' ) );
 }
 
-	$sql_query = "SELECT o.id as order_id, a.code, a.commissionrate, o.affiliate_subid as subid, a.name, u.user_login, o.user_id, o.membership_id, UNIX_TIMESTAMP(o.timestamp) as timestamp, " . esc_sql( 'o.' . pmpro_affiliates_get_commission_calculation_source() ) . " as total, o.status, om.meta_value as affiliate_paid
+	$sql_query = "SELECT o.id as order_id, a.code, a.commissionrate, o.affiliate_subid as subid, a.name, u.user_login, o.user_id, o.membership_id, TIMESTAMPDIFF(SECOND, '1970-01-01 00:00:00', o.timestamp) as timestamp, " . esc_sql( 'o.' . pmpro_affiliates_get_commission_calculation_source() ) . " as total, o.status, om.meta_value as affiliate_paid
 	FROM $wpdb->pmpro_membership_orders o
 	LEFT JOIN $wpdb->pmpro_affiliates a 
 	ON o.affiliate_id = a.id 
@@ -61,6 +61,7 @@ if ( ! $can_export ) {
 if ( $report !== 'all' ) {
 	$sql_query .= " AND a.id = '" . esc_sql( $report ) . "' ";
 }
+$sql_query .= " ORDER BY o.timestamp DESC";
 	$affiliate_orders = $wpdb->get_results( $sql_query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Column whitelisted to total/subtotal; report ID escaped with esc_sql() inside quotes.
 
 	// Begin output.
@@ -102,14 +103,15 @@ if ( $report !== 'all' ) {
 				pmpro_enclose( (int) $order->user_id ),
 				pmpro_enclose( $order->user_login ),
 				pmpro_enclose( $order->name ),
-				pmpro_enclose( date_i18n( 'Y-m-d', $order->timestamp ) ),
-				pmpro_enclose( $order->commissionrate * 100 ) . '%',
+				pmpro_enclose( empty( $order->timestamp ) ? '' : wp_date( 'Y-m-d', $order->timestamp ) ),
+				pmpro_enclose( ( $order->commissionrate * 100 ) . '%' ),
 				pmpro_enclose( number_format( $order->total * $order->commissionrate, 2 ) ),
 				pmpro_enclose( $order->total ),
 			);
 
 			/**
 			 * Filter the data for the CSV export.
+			 * Wrap any values you add with pmpro_enclose() so they are quoted and protected against spreadsheet formulas.
 			 *
 			 * @param array $pmpro_affiliate_report_data The data for the CSV export.
 			 * @param object $order The order object.
@@ -130,5 +132,10 @@ if ( $report !== 'all' ) {
 	 * @return string The enclosed string.
 	 */
 	function pmpro_enclose( $s ) {
-		return '"' . str_replace( '"', '\\"', $s ) . '"';
+		$s = (string) $s;
+		// Prefix formula-like values so spreadsheet apps don't run visitor-controlled data (like the Sub-ID) as a formula.
+		if ( ! is_numeric( $s ) && preg_match( '/^[=+\-@\t\r]/', $s ) ) {
+			$s = "'" . $s;
+		}
+		return '"' . str_replace( '"', '""', $s ) . '"';
 	}

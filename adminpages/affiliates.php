@@ -58,7 +58,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		}
 
 		if ( isset( $_REQUEST['trackingcode'] ) ) {
-			$trackingcode = sanitize_text_field( wp_unslash( $_REQUEST['trackingcode'] ) );
+			// Allow HTML such as tracking pixels. PMPro core also runs the confirmation message through wp_kses_post().
+			// Remove script and style blocks first so their contents are not left behind as visible text.
+			$trackingcode = wp_kses_post( preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', wp_unslash( $_REQUEST['trackingcode'] ) ) );
 		}
 
 		if ( isset( $_REQUEST['commissionrate'] ) ) {
@@ -107,6 +109,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 			$commissionrate = $affiliate->commissionrate * 100; //Stored as decimal, but we want to show as percent.
 			$payout_method  = isset( $affiliate->payout_method ) ? $affiliate->payout_method : '';
 			$payout_email   = isset( $affiliate->payout_email ) ? $affiliate->payout_email : '';
+
+			// When copying, generate a new code instead of reusing the source affiliate's code.
+			if ( $copy && $edit <= 0 ) {
+				$code = pmpro_affiliates_getNewCode();
+			}
 		}
 	}
 	else
@@ -148,6 +155,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 		$save = false;
 		$pmpro_msg = __( 'Your session has expired. Please try again.', 'pmpro-affiliates' );
 		$pmpro_msgt = 'error';
+	}
+
+	// Each code must be unique and not empty. Referrals look up one affiliate by code, so a duplicate code would never be credited.
+	// Codes that are not being changed are not checked, so existing affiliates can still be edited.
+	if ( $edit && $save ) {
+		$old_code = intval( $edit ) > 0 ? $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_affiliates WHERE id = %d LIMIT 1", intval( $edit ) ) ) : null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin custom table; prepared.
+		if ( $old_code !== $code ) {
+			if ( empty( $code ) ) {
+				$save = false;
+				$pmpro_msg = __( 'Please enter a code.', 'pmpro-affiliates' );
+				$pmpro_msgt = 'error';
+			} elseif ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $wpdb->pmpro_affiliates WHERE code = %s AND id <> %d LIMIT 1", $code, max( 0, intval( $edit ) ) ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin custom table; prepared.
+				$save = false;
+				$pmpro_msg = __( 'That code is already used by another affiliate. Please enter a different code.', 'pmpro-affiliates' );
+				$pmpro_msgt = 'error';
+			}
+		}
 	}
 
 	if($edit && $save)
@@ -259,7 +283,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<tbody>
 					<tr>
 						<th scope="row" valign="top"><label><?php esc_html_e('ID:', 'pmpro-affiliates'); ?></label></th>
-						<td class="pmpro_lite"><?php if(!empty($affiliate->id)) echo esc_html( $affiliate->id ); else esc_html_e("This will be generated when you save.", 'pmpro-affiliates'); ?></td>
+						<td class="pmpro_lite"><?php if( $edit > 0 && !empty($affiliate->id)) echo esc_html( $affiliate->id ); else esc_html_e("This will be generated when you save.", 'pmpro-affiliates'); ?></td>
 					</tr>
 
 					<tr>
@@ -297,7 +321,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<th scope="row" valign="top"><label for="trackingcode"><?php esc_html_e('Tracking Code:', 'pmpro-affiliates'); ?></label></th>
 						<td>
 							<textarea id="trackingcode" name="trackingcode" rows="6" cols="60"><?php if(!empty($trackingcode)) echo esc_textarea(stripslashes($trackingcode));?></textarea>
-							<br /><small><?php echo esc_html( sprintf( esc_html__("(Optional) If you are tracking this %s through another system, you can add HTML/JS code here to run on the confirmation page after checkout. Variables:", 'pmpro-affiliates' ), $pmpro_affiliates_singular_name ) ); ?> !!ORDER_ID!!, !!ORDER_AMOUNT!!, !!LEVEL_NAME!!</small>
+							<br /><small><?php echo esc_html( sprintf( esc_html__("(Optional) If you are tracking this %s through another system, you can add HTML code here, such as an image tracking pixel, to show on the confirmation page after checkout. JavaScript and iframes are removed when saving. Variables:", 'pmpro-affiliates' ), $pmpro_affiliates_singular_name ) ); ?> !!ORDER_ID!!, !!ORDER_AMOUNT!!, !!LEVEL_NAME!!</small>
 						</td>
 					</tr>
 
@@ -351,7 +375,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<td>
 							<?php 
 							echo esc_html( pmpro_formatPrice( $unpaid_commissions ) ); 
-							if ( ! empty( $affiliate_id ) ) {
+							if ( $edit > 0 && ! empty( $affiliate_id ) ) {
 								echo ' (<a href="' . esc_url( get_admin_url(NULL, '/admin.php?page=pmpro-affiliates&report=' . (int) $affiliate_id ) ).'">' . esc_html__( 'view report', 'pmpro-affiliates' ) .'</a>)';
 							}
 							
@@ -487,7 +511,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 										<a href="?page=pmpro-affiliates&edit=-1&copy=<?php echo esc_attr( $affiliate->id ); ?>"><?php esc_html_e('Copy', 'pmpro-affiliates'); ?></a>
 									</span> |
 									<span class="link">
-										<a target="_blank" href="<?php echo esc_url( pmpro_url("levels", "?pa=" . $affiliate->code) );?>"><?php esc_html_e('Link', 'pmpro-affiliates'); ?></a>
+										<a target="_blank" href="<?php echo esc_url( add_query_arg( 'pa', rawurlencode( $affiliate->code ), pmpro_url( 'levels' ) ) );?>"><?php esc_html_e('Link', 'pmpro-affiliates'); ?></a>
 									</span> |
 									<span class="delete">
 										<a href="javascript:askfirst('<?php echo esc_html( str_replace("'", "\'", sprintf( esc_html__("Deleting affiliates is permanent and can affect active users. Are you sure you want to delete affiliate %s?", 'pmpro-affiliates'), str_replace("'", "", $affiliate->id))));?>', '<?php echo esc_js( wp_nonce_url( admin_url( 'admin.php?page=pmpro-affiliates&delete=' . intval( $affiliate->id ) ), 'pmpro_affiliates_delete_affiliate_' . intval( $affiliate->id ) ) ); ?>'); void(0);"><?php esc_html_e('Delete', 'pmpro-affiliates'); ?></a>

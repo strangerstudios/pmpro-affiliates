@@ -31,7 +31,7 @@ function pmpro_affiliates_get_orders( $affiliate_id = 'all', $args = array() ) {
 	$args = wp_parse_args( $args, $defaults );
 
 	$sql_query =
-		"SELECT o.id as order_id, o.code as order_code, a.id as affiliate_id, a.code, a.commissionrate, o.affiliate_subid as subid, a.name, u.ID as user_id, u.user_login, o.membership_id, UNIX_TIMESTAMP(o.timestamp) as timestamp, " . esc_sql( 'o.' . pmpro_affiliates_get_commission_calculation_source() ) . " as total, o.status, om.meta_value as affiliate_paid, pm.meta_value as affiliate_payout_id
+		"SELECT o.id as order_id, o.code as order_code, a.id as affiliate_id, a.code, a.commissionrate, o.affiliate_subid as subid, a.name, u.ID as user_id, u.user_login, o.membership_id, TIMESTAMPDIFF(SECOND, '1970-01-01 00:00:00', o.timestamp) as timestamp, " . esc_sql( 'o.' . pmpro_affiliates_get_commission_calculation_source() ) . " as total, o.status, om.meta_value as affiliate_paid, pm.meta_value as affiliate_payout_id
 		FROM $wpdb->pmpro_membership_orders o
 		LEFT JOIN $wpdb->pmpro_affiliates a
 		ON o.affiliate_id = a.id
@@ -231,6 +231,8 @@ function pmpro_affiliates_display_orders_table( $args = array() ) {
 				$level = pmpro_getLevel( $order->membership_id );
 				$affiliate_paid = $order->affiliate_paid;
 				
+				// Only users who can change the paid status (manage_options, see the AJAX handlers) get the links.
+				$can_mark_paid = current_user_can( 'manage_options' );
 				if ( ! empty( $order->affiliate_payout_id ) ) {
 					// Orders in a payout are reversed by deleting the payout, not individually.
 					$affiliate_paid = sprintf(
@@ -239,12 +241,16 @@ function pmpro_affiliates_display_orders_table( $args = array() ) {
 						'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-affiliates&report=' . (int) $order->affiliate_id . '&payout_id=' . (int) $order->affiliate_payout_id ) ) . '">' . esc_html( sprintf( __( 'Payout #%d', 'pmpro-affiliates' ), (int) $order->affiliate_payout_id ) ) . '</a>'
 					);
 				} elseif ( $affiliate_paid === '1' ) {
-					$nonce = wp_create_nonce( 'pmpro_affiliates_reset_paid_status' );
 					$affiliate_paid = esc_html__( 'Paid', 'pmpro-affiliates' );
-					$affiliate_paid .= ' [<a class="pmpro_affiliates_reset_paid_status" href="javascript:void(0)" order_id="' . esc_attr( $order->order_id ) . '" _wpnonce="' . esc_attr( $nonce ) . '" title="' . esc_html__( 'Reset Payment Status', 'pmpro-affiliates' ) . '" >x</a>]';
-				} else {
+					if ( $can_mark_paid ) {
+						$nonce = wp_create_nonce( 'pmpro_affiliates_reset_paid_status' );
+						$affiliate_paid .= ' [<a class="pmpro_affiliates_reset_paid_status" href="javascript:void(0)" order_id="' . esc_attr( $order->order_id ) . '" _wpnonce="' . esc_attr( $nonce ) . '" title="' . esc_html__( 'Reset Payment Status', 'pmpro-affiliates' ) . '" >x</a>]';
+					}
+				} elseif ( $can_mark_paid ) {
 					$nonce = wp_create_nonce( 'pmpro_affiliates_mark_as_paid' );
 					$affiliate_paid = '<a class="pmpro_affiliates_mark_as_paid" href="javascript:void(0)" order_id="' . esc_attr( $order->order_id ) . '" _wpnonce="' . esc_attr( $nonce ) . '" title="' . esc_html__( 'Mark as Paid', 'pmpro-affiliates' ) . '" >' . esc_html__( 'Mark as Paid', 'pmpro-affiliates' ) . '</a>';
+				} else {
+					$affiliate_paid = esc_html__( 'Unpaid', 'pmpro-affiliates' );
 				}
 				?>
 				<tr>
@@ -301,7 +307,7 @@ function pmpro_affiliates_display_orders_table( $args = array() ) {
 						</td>
 					<?php endif; ?>
 					<?php if ( $args['show_date'] ) : ?>
-						<td><?php echo esc_html( date_i18n( get_option( 'date_format' ), $order->timestamp ) ); ?></td>
+						<td><?php echo esc_html( empty( $order->timestamp ) ? '' : wp_date( get_option( 'date_format' ), $order->timestamp ) ); ?></td>
 					<?php endif; ?>
 					<?php if ( $args['show_commission_pct'] ) : ?>
 						<td><?php echo esc_html( $order->commissionrate * 100 ); ?>%</td>

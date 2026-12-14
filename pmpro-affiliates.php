@@ -3,7 +3,7 @@
 Plugin Name: Paid Memberships Pro - Affiliates Add On
 Plugin URI: https://www.paidmembershipspro.com/add-ons/pmpro-lightweight-affiliate-tracking/
 Description: Create affiliate accounts with unique referrer URLs to track membership checkouts.
-Version: 0.8.1
+Version: 0.8.4
 Author: Paid Memberships Pro
 Author URI: https://www.paidmembershipspro.com
 Text Domain: pmpro-affiliates
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMPRO_AFFILIATES_VERSION', '0.8.1' );
+define( 'PMPRO_AFFILIATES_VERSION', '0.8.4' );
 define( 'PMPRO_AFFILIATES_DIR', dirname( __FILE__ ) );
 
 require_once dirname( __FILE__ ) . '/pages/report.php';
@@ -192,9 +192,10 @@ function pmpro_affiliates_wp_head() {
 		$affiliate_enabled = $wpdb->get_var( "SELECT enabled FROM $wpdb->pmpro_affiliates WHERE code = '" . esc_sql( $pmpro_affiliate_code ) . "' LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin custom table; value escaped with esc_sql() inside quotes.
 		if ( ! empty( $affiliate_enabled ) ) {
 			// build cookie string
-			$cookiestring = $pmpro_affiliate_code;
+			// URL-encode each part so it can't add cookie attributes or break the cookie value. PHP decodes it again when reading $_COOKIE.
+			$cookiestring = rawurlencode( $pmpro_affiliate_code );
 			if ( ! empty( $pmpro_affiliate_subid ) ) {
-				$cookiestring .= ',' . $pmpro_affiliate_subid;
+				$cookiestring .= ',' . rawurlencode( $pmpro_affiliate_subid );
 			}
 
 			// track the visit
@@ -210,7 +211,7 @@ function pmpro_affiliates_wp_head() {
 					today.setTime( today.getTime() );
 					var expires = <?php echo intval( $cookielength ); ?> * 1000 * 60 * 60 * 24;
 					var expires_date = new Date( today.getTime() + (expires) );
-					document.cookie = 'pmpro_affiliate=<?php echo esc_html( $cookiestring ); ?>;path=/;expires=' + expires_date.toGMTString() + ';';
+					document.cookie = 'pmpro_affiliate=<?php echo esc_js( $cookiestring ); ?>;path=/;expires=' + expires_date.toGMTString() + ';';
 			</script>
 			<?php
 		}
@@ -300,8 +301,13 @@ function pmpro_affiliates_generate_affiliate_after_checkout( $user_id, $morder )
 
 	//generate the affiliate after membership checkout
 	$pmpro_create_affiliate_level = get_option( 'pmpro_create_affiliate_level_' . $pmpro_level->id );
-	$code                         = pmpro_affiliates_getNewCode();
 	if ( ! empty( $pmpro_create_affiliate_level ) ) {
+		// Don't create another affiliate if this user already has one.
+		$existing_affiliate = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $wpdb->pmpro_affiliates WHERE affiliateuser = %s LIMIT 1", $user->user_login ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin custom table; prepared.
+		if ( ! empty( $existing_affiliate ) ) {
+			return;
+		}
+		$code = pmpro_affiliates_getNewCode();
 		/**
 		 * Filter the number of days to set the cookie for the affiliate.
 		 *
@@ -311,7 +317,11 @@ function pmpro_affiliates_generate_affiliate_after_checkout( $user_id, $morder )
 		 * @return int The number of days to set the cookie for the affiliate.
 		 */
 		$days     = intval( apply_filters( 'pmproaf_default_cookie_duration', 30, $user_id, $pmpro_level ) );
-		$sqlQuery = "INSERT INTO $wpdb->pmpro_affiliates (code, name, affiliateuser, trackingcode, cookiedays, enabled) VALUES('" . esc_sql( $code ) . "', '" . esc_sql( $user->display_name ) . "', '" . esc_sql( $user->user_login ) . "', '', $days, '1')";
+
+		// Use the same default commission rate as the Add New form and the backfill.
+		$commissionrate = intval( apply_filters( 'pmpro_affiliate_default_commission_rate', 5 ) ) / 100;
+
+		$sqlQuery = "INSERT INTO $wpdb->pmpro_affiliates (code, name, affiliateuser, trackingcode, cookiedays, enabled, commissionrate) VALUES('" . esc_sql( $code ) . "', '" . esc_sql( $user->display_name ) . "', '" . esc_sql( $user->user_login ) . "', '', $days, '1', '" . esc_sql( $commissionrate ) . "')";
 		$wpdb->query( $sqlQuery ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- All values escaped with esc_sql() inside quotes; $days is intval().
 	}
 }
@@ -626,7 +636,9 @@ function pmpro_affiliates_set_discount_code() {
 	//checkout page
 	if(  !isset( $_REQUEST['discount_code'] ) && ( ! empty( $_COOKIE['pmpro_affiliate'] ) || ! empty( $_REQUEST['pa'] ) ) ) {
 		if( ! empty( $_COOKIE['pmpro_affiliate'] ) ) {
-			$affiliate_code = sanitize_text_field( wp_unslash( $_COOKIE['pmpro_affiliate'] ) );
+			// The cookie is "CODE" or "CODE,SUBID". Only the code can match a discount code.
+			$parts          = explode( ',', sanitize_text_field( wp_unslash( $_COOKIE['pmpro_affiliate'] ) ) );
+			$affiliate_code = $parts[0];
 		} else {
 			$affiliate_code = sanitize_text_field( wp_unslash( $_REQUEST['pa'] ) );
 		}
@@ -682,7 +694,9 @@ function pmpro_affiliates_default_discount_code( $code, $level_id ) {
 
 	// Get the affiliate code.
 	if( ! empty( $_COOKIE['pmpro_affiliate'] ) ) {
-		$affiliate_code = sanitize_text_field( wp_unslash( $_COOKIE['pmpro_affiliate'] ) );
+		// The cookie is "CODE" or "CODE,SUBID". Only the code can match a discount code.
+		$parts          = explode( ',', sanitize_text_field( wp_unslash( $_COOKIE['pmpro_affiliate'] ) ) );
+		$affiliate_code = $parts[0];
 	} elseif ( ! empty( $_REQUEST['pa'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public referral link parameter; read-only.
 		$affiliate_code = sanitize_text_field( wp_unslash( $_REQUEST['pa'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public referral link parameter; read-only.
 	} else {
@@ -737,9 +751,13 @@ function pmpro_affiliates_discount_code_level( $level ) {
 		return $level;
 	}
 
-	// Set the affiliate cookie and 'pa' parameter.
-	$_COOKIE['pmpro_affiliate'] = sanitize_text_field( $level->discount_code );
-	$_REQUEST['pa']             = sanitize_text_field( $level->discount_code );
+	// Set the affiliate cookie and 'pa' parameter, unless the cookie is already for this affiliate. That keeps its Sub-ID.
+	// Compare case-insensitively to match the code lookups, which rely on the DB's case-insensitive collation.
+	$cookie_parts = ! empty( $_COOKIE['pmpro_affiliate'] ) ? explode( ',', sanitize_text_field( wp_unslash( $_COOKIE['pmpro_affiliate'] ) ) ) : array( '' );
+	if ( 0 !== strcasecmp( $cookie_parts[0], $level->discount_code ) ) {
+		$_COOKIE['pmpro_affiliate'] = sanitize_text_field( $level->discount_code );
+		$_REQUEST['pa']             = sanitize_text_field( $level->discount_code );
+	}
 
 	// Prevent caching of this page load.
 	add_action( 'send_headers', 'nocache_headers' );
@@ -864,8 +882,8 @@ add_action( 'wp_enqueue_scripts', 'pmpro_affiliates_enqueue_scripts' );
  * Register scripts needed for admin area.
  */
 function pmpro_affiliates_register_scripts_styles() {
-	// Only load script on PMPro affiliates pages.
-	$affiliate_pages = array( 'pmpro-affiliates', 'pmpro-affiliates-payouts' );
+	// Only load script on PMPro affiliates pages and the Edit Member page (Affiliate panel).
+	$affiliate_pages = array( 'pmpro-affiliates', 'pmpro-affiliates-payouts', 'pmpro-member' );
 	if ( ! isset( $_REQUEST['page'] ) || ! in_array( $_REQUEST['page'], $affiliate_pages, true ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page check for enqueueing assets.
 		return;
 	}
@@ -904,7 +922,7 @@ function pmpro_affiliates_mark_as_paid() {
 	// check the nonce and the user's capability, if either is not valid bail.
 	$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This is the nonce; it is verified on the next line.
 	if ( ! wp_verify_nonce( $nonce, 'pmpro_affiliates_mark_as_paid') || ! current_user_can( 'manage_options' ) ) {
-		return;
+		wp_die( 'error' );
 	}
 
 	$order_id = isset( $_REQUEST['order_id'] ) ? (int) $_REQUEST['order_id'] : 0;
@@ -924,7 +942,7 @@ function pmpro_affiliates_reset_paid_status() {
 	// check the nonce and the user's capability, if either is not valid bail.
 	$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This is the nonce; it is verified on the next line.
 	if ( ! wp_verify_nonce( $nonce, 'pmpro_affiliates_reset_paid_status' ) || ! current_user_can( 'manage_options' ) ) {
-		return;
+		wp_die( 'error' );
 	}
 
 	$order_id = isset( $_REQUEST['order_id'] ) ? (int) $_REQUEST['order_id'] : 0;
@@ -998,7 +1016,8 @@ function pmpro_affiliates_get_commissions( $affiliate_code, $state = 'paid' ) {
 				AND om.meta_key = 'pmpro_affiliate_paid'
 				JOIN $wpdb->pmpro_affiliates a
 				ON o.affiliate_id = a.id
-				AND a.code = '" . esc_sql( $affiliate_code ) . "'";
+				AND a.code = '" . esc_sql( $affiliate_code ) . "'
+				WHERE o.status NOT IN('pending', 'error', 'refunded', 'refund', 'token', 'review')";
 
 	// Get paid or unpaid commissions.
 	if ( 'paid' === $state ) {
