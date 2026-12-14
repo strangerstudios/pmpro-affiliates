@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T17:55:51+00:00\n"
+"POT-Creation-Date: 2026-12-14T11:38:54+00:00\n"
 "Project-Id-Version: Paid Memberships Pro - Affiliates Add On 0.8.4\n"
 "Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-affiliates\n"
@@ -121,6 +121,7 @@ msgstr ""
 #: adminpages/affiliates.php:388
 #: adminpages/affiliates.php:408
 #: adminpages/affiliates.php:432
+#: adminpages/affiliates.php:467
 #: adminpages/report.php:72
 #: adminpages/report.php:89
 #: adminpages/report.php:91
@@ -131,6 +132,7 @@ msgstr ""
 #: blocks/src/pmpro_affiliates_report/edit.js:51
 #: includes/functions.php:168
 #: includes/functions.php:172
+#: includes/functions.php:196
 msgid "Code"
 msgstr ""
 
@@ -153,6 +155,7 @@ msgstr ""
 #: includes/functions.php:222
 #: includes/functions.php:226
 #: includes/functions.php:232
+#: includes/functions.php:263
 msgid "Sub-ID"
 msgstr ""
 
@@ -171,6 +174,7 @@ msgstr ""
 #: adminpages/affiliates.php:389
 #: adminpages/affiliates.php:409
 #: adminpages/affiliates.php:433
+#: adminpages/affiliates.php:468
 #: adminpages/report.php:74
 #: adminpages/report.php:91
 #: adminpages/report.php:93
@@ -181,6 +185,7 @@ msgstr ""
 #: blocks/src/pmpro_affiliates_report/edit.js:63
 #: includes/functions.php:174
 #: includes/functions.php:178
+#: includes/functions.php:202
 msgid "Name"
 msgstr ""
 
@@ -197,6 +202,7 @@ msgstr ""
 #: adminpages/report.php:94
 #: includes/functions.php:177
 #: includes/functions.php:181
+#: includes/functions.php:205
 msgid "Member"
 msgstr ""
 
@@ -218,6 +224,8 @@ msgstr ""
 #: blocks/src/pmpro_affiliates_report/edit.js:75
 #: includes/functions.php:183
 #: includes/functions.php:187
+#: includes/functions.php:211
+#: adminpages/payouts.php:203
 msgid "Date"
 msgstr ""
 
@@ -232,6 +240,7 @@ msgstr ""
 #: blocks/src/pmpro_affiliates_report/edit.js:81
 #: includes/functions.php:180
 #: includes/functions.php:184
+#: includes/functions.php:208
 msgid "Membership Level"
 msgstr ""
 
@@ -248,6 +257,7 @@ msgstr ""
 #: adminpages/report.php:99
 #: includes/functions.php:192
 #: includes/functions.php:196
+#: includes/functions.php:220
 msgid "Order Total"
 msgstr ""
 
@@ -315,6 +325,7 @@ msgstr "Alle Affiliate Codes ansehen"
 #: pmpro-affiliates.php:57
 #: pmpro-affiliates.php:71
 #: pmpro-affiliates.php:75
+#: pmpro-affiliates.php:76
 msgid "affiliate"
 msgstr ""
 
@@ -323,6 +334,7 @@ msgstr ""
 #: pmpro-affiliates.php:58
 #: pmpro-affiliates.php:72
 #: pmpro-affiliates.php:76
+#: pmpro-affiliates.php:77
 msgid "affiliates"
 msgstr ""
 
@@ -342,6 +354,8 @@ msgstr ""
 #: adminpages/affiliates.php:445
 #: adminpages/affiliates.php:407
 #: adminpages/affiliates.php:469
+#: adminpages/affiliates.php:442
+#: adminpages/affiliates.php:505
 #: blocks/build/pmpro_affiliates_report/index.js:1
 #: blocks/build/pmpro_affiliates_report/index.js:198
 #: blocks/build/pmpro_affiliates_report/index.js:101
@@ -376,6 +390,8 @@ msgstr ""
 #: pmpro-affiliates.php:380
 #: pmpro-affiliates.php:370
 #: pmpro-affiliates.php:390
+#: pmpro-affiliates.php:378
+#: pmpro-affiliates.php:576
 msgid "Affiliates"
 msgstr "Affiliates"
 
@@ -388,6 +404,7 @@ msgstr "Affiliates"
 #: pmpro-affiliates.php:628
 #: pmpro-affiliates.php:635
 #: pmpro-affiliates.php:653
+#: pmpro-affiliates.php:846
 #, php-format
 msgid "Check this if you want to automatically create the %s code for members of this level."
 msgstr ""
@@ -401,6 +418,7 @@ msgstr ""
 #: pmpro-affiliates.php:942
 #: pmpro-affiliates.php:953
 #: pmpro-affiliates.php:972
+#: pmpro-affiliates.php:1181
 msgid "Manage Affiliates"
 msgstr ""
 
@@ -413,6 +431,7 @@ msgstr ""
 #: pmpro-affiliates.php:954
 #: pmpro-affiliates.php:965
 #: pmpro-affiliates.php:984
+#: pmpro-affiliates.php:1193
 msgid "View Documentation"
 msgstr ""
 
@@ -425,6 +444,7 @@ msgstr ""
 #: pmpro-affiliates.php:954
 #: pmpro-affiliates.php:965
 #: pmpro-affiliates.php:984
+#: pmpro-affiliates.php:1193
 msgid "Docs"
 msgstr ""
 
@@ -437,6 +457,7 @@ msgstr ""
 #: pmpro-affiliates.php:955
 #: pmpro-affiliates.php:966
 #: pmpro-affiliates.php:985
+#: pmpro-affiliates.php:1194
 msgid "Visit Customer Support Forum"
 msgstr ""
 
@@ -449,6 +470,7 @@ msgstr ""
 #: pmpro-affiliates.php:955
 #: pmpro-affiliates.php:966
 #: pmpro-affiliates.php:985
+#: pmpro-affiliates.php:1194
 #: adminpages/affiliates.php:369
 #: adminpages/affiliates.php:476
 #: adminpages/affiliates.php:494
@@ -456,6 +478,7 @@ msgstr ""
 #: adminpages/affiliates.php:497
 #: adminpages/affiliates.php:517
 #: adminpages/affiliates.php:541
+#: adminpages/affiliates.php:597
 msgid "Support"
 msgstr ""
 
@@ -464,6 +487,7 @@ msgstr ""
 #: adminpages/affiliates.php:138
 #: adminpages/affiliates.php:151
 #: adminpages/affiliates.php:175
+#: adminpages/affiliates.php:187
 msgid "Affiliate saved successfully."
 msgstr ""
 
@@ -472,6 +496,7 @@ msgstr ""
 #: adminpages/affiliates.php:144
 #: adminpages/affiliates.php:157
 #: adminpages/affiliates.php:181
+#: adminpages/affiliates.php:193
 msgid "There was an error saving the affiliate."
 msgstr ""
 
@@ -480,6 +505,7 @@ msgstr ""
 #: adminpages/affiliates.php:155
 #: adminpages/affiliates.php:168
 #: adminpages/affiliates.php:192
+#: adminpages/affiliates.php:204
 msgid "Affiliate added successfully."
 msgstr ""
 
@@ -488,6 +514,7 @@ msgstr ""
 #: adminpages/affiliates.php:161
 #: adminpages/affiliates.php:174
 #: adminpages/affiliates.php:198
+#: adminpages/affiliates.php:210
 msgid "There was an error adding the affiliate."
 msgstr ""
 
@@ -496,6 +523,7 @@ msgstr ""
 #: adminpages/affiliates.php:176
 #: adminpages/affiliates.php:195
 #: adminpages/affiliates.php:219
+#: adminpages/affiliates.php:231
 msgid "Affiliate deleted successfully."
 msgstr ""
 
@@ -504,6 +532,7 @@ msgstr ""
 #: adminpages/affiliates.php:182
 #: adminpages/affiliates.php:201
 #: adminpages/affiliates.php:225
+#: adminpages/affiliates.php:237
 msgid "There was an error deleting the affiliate."
 msgstr ""
 
@@ -519,6 +548,9 @@ msgstr ""
 #: adminpages/affiliates.php:198
 #: adminpages/affiliates.php:217
 #: adminpages/affiliates.php:241
+#: adminpages/affiliates.php:253
+#: adminpages/payouts.php:113
+#: adminpages/process-payouts.php:57
 msgid "Manage"
 msgstr ""
 
@@ -528,6 +560,9 @@ msgstr ""
 #: adminpages/affiliates.php:199
 #: adminpages/affiliates.php:218
 #: adminpages/affiliates.php:242
+#: adminpages/affiliates.php:254
+#: adminpages/payouts.php:114
+#: adminpages/process-payouts.php:58
 msgid "Reports"
 msgstr ""
 
@@ -537,10 +572,13 @@ msgstr ""
 #: adminpages/affiliates.php:200
 #: adminpages/affiliates.php:219
 #: adminpages/affiliates.php:243
+#: adminpages/affiliates.php:255
 #: blocks/build/pmpro_affiliates_report/index.js:1
 #: blocks/build/pmpro_affiliates_report/index.js:63
 #: blocks/build/pmpro_affiliates_report/index.js:11
 #: blocks/src/pmpro_affiliates_report/edit.js:11
+#: adminpages/payouts.php:115
+#: adminpages/process-payouts.php:59
 msgid "Settings"
 msgstr ""
 
@@ -552,6 +590,7 @@ msgstr ""
 #: adminpages/affiliates.php:428
 #: adminpages/affiliates.php:448
 #: adminpages/affiliates.php:472
+#: adminpages/affiliates.php:508
 msgid "Edit"
 msgstr ""
 
@@ -563,6 +602,7 @@ msgstr ""
 #: adminpages/affiliates.php:361
 #: adminpages/affiliates.php:381
 #: adminpages/affiliates.php:405
+#: adminpages/affiliates.php:440
 msgid "Add New"
 msgstr ""
 
@@ -572,6 +612,7 @@ msgstr ""
 #: adminpages/affiliates.php:229
 #: adminpages/affiliates.php:248
 #: adminpages/affiliates.php:272
+#: adminpages/affiliates.php:285
 msgid "ID:"
 msgstr ""
 
@@ -581,6 +622,7 @@ msgstr ""
 #: adminpages/affiliates.php:230
 #: adminpages/affiliates.php:249
 #: adminpages/affiliates.php:273
+#: adminpages/affiliates.php:286
 msgid "This will be generated when you save."
 msgstr ""
 
@@ -590,6 +632,7 @@ msgstr ""
 #: adminpages/affiliates.php:234
 #: adminpages/affiliates.php:253
 #: adminpages/affiliates.php:277
+#: adminpages/affiliates.php:290
 msgid "Code:"
 msgstr ""
 
@@ -599,6 +642,7 @@ msgstr ""
 #: adminpages/affiliates.php:237
 #: adminpages/affiliates.php:256
 #: adminpages/affiliates.php:280
+#: adminpages/affiliates.php:293
 #, php-format
 msgid "Value added to the site URL to designate the %s link. (e.g. \"&pa=CODE\" or \"?pa=CODE\")"
 msgstr ""
@@ -609,6 +653,7 @@ msgstr ""
 #: adminpages/affiliates.php:242
 #: adminpages/affiliates.php:261
 #: adminpages/affiliates.php:285
+#: adminpages/affiliates.php:298
 #: adminpages/report.php:53
 msgid "Business/Contact Name:"
 msgstr ""
@@ -619,6 +664,7 @@ msgstr ""
 #: adminpages/affiliates.php:252
 #: adminpages/affiliates.php:271
 #: adminpages/affiliates.php:295
+#: adminpages/affiliates.php:308
 #, php-format
 msgid "The username of a WordPress user in your site who should have access to %s reports."
 msgstr ""
@@ -629,6 +675,7 @@ msgstr ""
 #: adminpages/affiliates.php:265
 #: adminpages/affiliates.php:284
 #: adminpages/affiliates.php:308
+#: adminpages/affiliates.php:321
 msgid "Tracking Code:"
 msgstr ""
 
@@ -647,6 +694,7 @@ msgstr ""
 #: adminpages/affiliates.php:273
 #: adminpages/affiliates.php:292
 #: adminpages/affiliates.php:316
+#: adminpages/affiliates.php:329
 msgid "Cookie Length:"
 msgstr ""
 
@@ -656,6 +704,7 @@ msgstr ""
 #: adminpages/affiliates.php:276
 #: adminpages/affiliates.php:295
 #: adminpages/affiliates.php:319
+#: adminpages/affiliates.php:332
 msgid "In days."
 msgstr ""
 
@@ -665,6 +714,7 @@ msgstr ""
 #: adminpages/affiliates.php:281
 #: adminpages/affiliates.php:300
 #: adminpages/affiliates.php:324
+#: adminpages/affiliates.php:337
 msgid "Enabled:"
 msgstr ""
 
@@ -674,12 +724,14 @@ msgstr ""
 #: adminpages/affiliates.php:283
 #: adminpages/affiliates.php:302
 #: adminpages/affiliates.php:326
+#: adminpages/affiliates.php:339
 #: pmpro-affiliates.php:396
 #: pmpro-affiliates.php:388
 #: pmpro-affiliates.php:389
 #: pmpro-affiliates.php:403
 #: pmpro-affiliates.php:408
 #: pmpro-affiliates.php:418
+#: pmpro-affiliates.php:604
 msgid "Yes"
 msgstr ""
 
@@ -689,12 +741,14 @@ msgstr ""
 #: adminpages/affiliates.php:285
 #: adminpages/affiliates.php:304
 #: adminpages/affiliates.php:328
+#: adminpages/affiliates.php:341
 #: pmpro-affiliates.php:398
 #: pmpro-affiliates.php:390
 #: pmpro-affiliates.php:391
 #: pmpro-affiliates.php:405
 #: pmpro-affiliates.php:410
 #: pmpro-affiliates.php:420
+#: pmpro-affiliates.php:606
 msgid "No"
 msgstr ""
 
@@ -705,6 +759,7 @@ msgstr ""
 #: adminpages/affiliates.php:342
 #: adminpages/affiliates.php:362
 #: adminpages/affiliates.php:386
+#: adminpages/affiliates.php:421
 #, php-format
 msgid "Save %s"
 msgstr ""
@@ -716,6 +771,7 @@ msgstr ""
 #: adminpages/affiliates.php:363
 #: adminpages/affiliates.php:383
 #: adminpages/affiliates.php:407
+#: adminpages/affiliates.php:442
 msgid "View"
 msgstr ""
 
@@ -726,6 +782,7 @@ msgstr ""
 #: adminpages/affiliates.php:372
 #: adminpages/affiliates.php:392
 #: adminpages/affiliates.php:416
+#: adminpages/affiliates.php:451
 #, php-format
 msgid "Use %s to track orders coming in from different sales campaigns and partners."
 msgstr ""
@@ -737,6 +794,7 @@ msgstr ""
 #: adminpages/affiliates.php:372
 #: adminpages/affiliates.php:392
 #: adminpages/affiliates.php:416
+#: adminpages/affiliates.php:451
 #, php-format
 msgid "Create your first %s now"
 msgstr ""
@@ -748,6 +806,7 @@ msgstr ""
 #: adminpages/affiliates.php:390
 #: adminpages/affiliates.php:410
 #: adminpages/affiliates.php:434
+#: adminpages/affiliates.php:469
 msgid "User"
 msgstr ""
 
@@ -758,6 +817,7 @@ msgstr ""
 #: adminpages/affiliates.php:391
 #: adminpages/affiliates.php:411
 #: adminpages/affiliates.php:435
+#: adminpages/affiliates.php:470
 msgid "Cookie"
 msgstr ""
 
@@ -768,6 +828,7 @@ msgstr ""
 #: adminpages/affiliates.php:392
 #: adminpages/affiliates.php:412
 #: adminpages/affiliates.php:436
+#: adminpages/affiliates.php:471
 msgid "Enabled"
 msgstr ""
 
@@ -778,6 +839,7 @@ msgstr ""
 #: adminpages/affiliates.php:393
 #: adminpages/affiliates.php:413
 #: adminpages/affiliates.php:437
+#: adminpages/affiliates.php:472
 msgid "Visits"
 msgstr ""
 
@@ -788,6 +850,7 @@ msgstr ""
 #: adminpages/affiliates.php:395
 #: adminpages/affiliates.php:415
 #: adminpages/affiliates.php:439
+#: adminpages/affiliates.php:474
 msgid "Conversion %"
 msgstr ""
 
@@ -802,6 +865,7 @@ msgstr ""
 #: adminpages/affiliates.php:422
 #: adminpages/affiliates.php:442
 #: adminpages/affiliates.php:466
+#: adminpages/affiliates.php:502
 #, php-format
 msgid "ID: %s"
 msgstr ""
@@ -813,6 +877,7 @@ msgstr ""
 #: adminpages/affiliates.php:431
 #: adminpages/affiliates.php:451
 #: adminpages/affiliates.php:475
+#: adminpages/affiliates.php:511
 msgid "Copy"
 msgstr ""
 
@@ -823,6 +888,7 @@ msgstr ""
 #: adminpages/affiliates.php:434
 #: adminpages/affiliates.php:454
 #: adminpages/affiliates.php:478
+#: adminpages/affiliates.php:514
 msgid "Link"
 msgstr ""
 
@@ -833,6 +899,7 @@ msgstr ""
 #: adminpages/affiliates.php:437
 #: adminpages/affiliates.php:457
 #: adminpages/affiliates.php:481
+#: adminpages/affiliates.php:517
 #, php-format
 msgid "Deleting affiliates is permanent and can affect active users. Are you sure you want to delete affiliate %s?"
 msgstr ""
@@ -844,6 +911,10 @@ msgstr ""
 #: adminpages/affiliates.php:437
 #: adminpages/affiliates.php:457
 #: adminpages/affiliates.php:481
+#: adminpages/affiliates.php:517
+#: adminpages/payouts.php:173
+#: adminpages/payouts.php:278
+#: adminpages/payouts.php:292
 msgid "Delete"
 msgstr ""
 
@@ -854,6 +925,7 @@ msgstr ""
 #: adminpages/affiliates.php:497
 #: adminpages/affiliates.php:517
 #: adminpages/affiliates.php:541
+#: adminpages/affiliates.php:597
 msgid "Documentation"
 msgstr ""
 
@@ -874,12 +946,14 @@ msgstr ""
 #: adminpages/report.php:35
 #: adminpages/report.php:47
 #: adminpages/report.php:51
+#: adminpages/report.php:72
 msgid "Export to CSV"
 msgstr ""
 
 #: adminpages/report.php:40
 #: adminpages/report.php:51
 #: adminpages/report.php:55
+#: adminpages/report.php:78
 #, php-format
 msgid "View All %s Report"
 msgstr ""
@@ -888,6 +962,7 @@ msgstr ""
 #: adminpages/report.php:59
 #: adminpages/report.php:70
 #: adminpages/report.php:74
+#: adminpages/report.php:96
 msgid "User:"
 msgstr ""
 
@@ -896,6 +971,7 @@ msgstr ""
 #: adminpages/report.php:86
 #: adminpages/report.php:76
 #: adminpages/report.php:80
+#: adminpages/report.php:115
 #: pages/report.php:246
 #: pages/report.php:286
 #: pages/report.php:309
@@ -922,6 +998,7 @@ msgstr ""
 #: adminpages/affiliates.php:212
 #: adminpages/affiliates.php:231
 #: adminpages/affiliates.php:255
+#: adminpages/affiliates.php:268
 #, php-format
 msgid "Edit %s"
 msgstr ""
@@ -931,6 +1008,7 @@ msgstr ""
 #: adminpages/affiliates.php:214
 #: adminpages/affiliates.php:233
 #: adminpages/affiliates.php:257
+#: adminpages/affiliates.php:270
 #, php-format
 msgid "Add New %s"
 msgstr ""
@@ -940,6 +1018,7 @@ msgstr ""
 #: adminpages/affiliates.php:257
 #: adminpages/affiliates.php:276
 #: adminpages/affiliates.php:300
+#: adminpages/affiliates.php:313
 msgid "Commission Rate (%)"
 msgstr ""
 
@@ -948,6 +1027,7 @@ msgstr ""
 #: adminpages/affiliates.php:260
 #: adminpages/affiliates.php:279
 #: adminpages/affiliates.php:303
+#: adminpages/affiliates.php:316
 msgid "Enter the percentage value of the commission to be earned."
 msgstr ""
 
@@ -956,6 +1036,7 @@ msgstr ""
 #: adminpages/affiliates.php:304
 #: adminpages/affiliates.php:323
 #: adminpages/affiliates.php:347
+#: adminpages/affiliates.php:360
 msgid "Commission Earned (All time):"
 msgstr ""
 
@@ -964,6 +1045,7 @@ msgstr ""
 #: adminpages/affiliates.php:311
 #: adminpages/affiliates.php:330
 #: adminpages/affiliates.php:354
+#: adminpages/affiliates.php:367
 msgid "Commission Paid (All time):"
 msgstr ""
 
@@ -972,6 +1054,7 @@ msgstr ""
 #: adminpages/affiliates.php:318
 #: adminpages/affiliates.php:337
 #: adminpages/affiliates.php:361
+#: adminpages/affiliates.php:374
 msgid "Commission Due:"
 msgstr ""
 
@@ -980,6 +1063,7 @@ msgstr ""
 #: adminpages/affiliates.php:323
 #: adminpages/affiliates.php:342
 #: adminpages/affiliates.php:366
+#: adminpages/affiliates.php:379
 msgid "view report"
 msgstr ""
 
@@ -989,6 +1073,7 @@ msgstr ""
 #: adminpages/affiliates.php:375
 #: adminpages/affiliates.php:395
 #: adminpages/affiliates.php:419
+#: adminpages/affiliates.php:454
 #, php-format
 msgid "Search %s:"
 msgstr ""
@@ -999,8 +1084,10 @@ msgstr ""
 #: adminpages/affiliates.php:394
 #: adminpages/affiliates.php:414
 #: adminpages/affiliates.php:438
+#: adminpages/affiliates.php:473
 #: includes/functions.php:186
 #: includes/functions.php:190
+#: includes/functions.php:214
 msgid "Commission %"
 msgstr ""
 
@@ -1010,6 +1097,7 @@ msgstr ""
 #: adminpages/affiliates.php:397
 #: adminpages/affiliates.php:417
 #: adminpages/affiliates.php:441
+#: adminpages/affiliates.php:476
 msgid "Revenue Contributed"
 msgstr ""
 
@@ -1019,12 +1107,14 @@ msgstr ""
 #: adminpages/affiliates.php:412
 #: adminpages/affiliates.php:432
 #: adminpages/affiliates.php:456
+#: adminpages/affiliates.php:492
 msgid "No affiliates found."
 msgstr ""
 
 #: adminpages/report.php:31
 #: adminpages/report.php:42
 #: adminpages/report.php:46
+#: adminpages/report.php:66
 #, php-format
 msgid "for All %s"
 msgstr ""
@@ -1032,6 +1122,7 @@ msgstr ""
 #: adminpages/report.php:33
 #: adminpages/report.php:44
 #: adminpages/report.php:48
+#: adminpages/report.php:68
 #, php-format
 msgid "for Code %s"
 msgstr ""
@@ -1039,6 +1130,7 @@ msgstr ""
 #: adminpages/report.php:54
 #: adminpages/report.php:65
 #: adminpages/report.php:69
+#: adminpages/report.php:91
 #, php-format
 msgid "Business/Contact Name: %s"
 msgstr ""
@@ -1047,6 +1139,7 @@ msgstr ""
 #: adminpages/report.php:92
 #: includes/functions.php:171
 #: includes/functions.php:175
+#: includes/functions.php:199
 msgid "Order"
 msgstr ""
 
@@ -1059,6 +1152,7 @@ msgstr ""
 #: adminpages/report.php:98
 #: includes/functions.php:189
 #: includes/functions.php:193
+#: includes/functions.php:217
 msgid "Commission Earned"
 msgstr ""
 
@@ -1066,6 +1160,7 @@ msgstr ""
 #: adminpages/report.php:100
 #: includes/functions.php:195
 #: includes/functions.php:199
+#: includes/functions.php:223
 msgid "Status"
 msgstr ""
 
@@ -1078,9 +1173,11 @@ msgstr ""
 #: pmpro-affiliates.php:675
 #: pmpro-affiliates.php:684
 #: pmpro-affiliates.php:702
+#: pmpro-affiliates.php:896
 #: includes/functions.php:208
 #: includes/functions.php:212
 #: includes/functions.php:213
+#: includes/functions.php:244
 msgid "Paid"
 msgstr ""
 
@@ -1089,6 +1186,7 @@ msgstr ""
 #: includes/functions.php:209
 #: includes/functions.php:213
 #: includes/functions.php:216
+#: includes/functions.php:247
 msgid "Reset Payment Status"
 msgstr ""
 
@@ -1097,6 +1195,7 @@ msgstr ""
 #: includes/functions.php:212
 #: includes/functions.php:216
 #: includes/functions.php:220
+#: includes/functions.php:251
 msgid "Mark as Paid"
 msgstr ""
 
@@ -1118,6 +1217,8 @@ msgstr ""
 #: includes/functions.php:265
 #: includes/functions.php:260
 #: includes/functions.php:271
+#: includes/functions.php:291
+#: includes/functions.php:302
 msgid "deleted"
 msgstr ""
 
@@ -1198,6 +1299,7 @@ msgstr ""
 #: pmpro-affiliates.php:71
 #: pmpro-affiliates.php:85
 #: pmpro-affiliates.php:89
+#: pmpro-affiliates.php:90
 #, php-format
 msgid "%s Report"
 msgstr ""
@@ -1205,6 +1307,7 @@ msgstr ""
 #: pmpro-affiliates.php:73
 #: pmpro-affiliates.php:87
 #: pmpro-affiliates.php:91
+#: pmpro-affiliates.php:92
 #, php-format
 msgid "Include the shortcode %s or Affiliate Report block."
 msgstr ""
@@ -1216,6 +1319,7 @@ msgstr ""
 #: pmpro-affiliates.php:609
 #: pmpro-affiliates.php:616
 #: pmpro-affiliates.php:634
+#: pmpro-affiliates.php:827
 #, php-format
 msgid "%s Settings"
 msgstr ""
@@ -1227,6 +1331,7 @@ msgstr ""
 #: pmpro-affiliates.php:625
 #: pmpro-affiliates.php:632
 #: pmpro-affiliates.php:650
+#: pmpro-affiliates.php:843
 #, php-format
 msgid "Automatically create %s code?"
 msgstr ""
@@ -1238,6 +1343,7 @@ msgstr ""
 #: pmpro-affiliates.php:677
 #: pmpro-affiliates.php:686
 #: pmpro-affiliates.php:704
+#: pmpro-affiliates.php:898
 msgid "Payment status reset."
 msgstr ""
 
@@ -1248,6 +1354,7 @@ msgstr ""
 #: pmpro-affiliates.php:849
 #: pmpro-affiliates.php:860
 #: pmpro-affiliates.php:879
+#: pmpro-affiliates.php:1088
 msgid "Affiliate Information"
 msgstr ""
 
@@ -1258,6 +1365,7 @@ msgstr ""
 #: pmpro-affiliates.php:862
 #: pmpro-affiliates.php:873
 #: pmpro-affiliates.php:892
+#: pmpro-affiliates.php:1101
 msgid "Create Affiliate"
 msgstr ""
 
@@ -1268,6 +1376,7 @@ msgstr ""
 #: pmpro-affiliates.php:864
 #: pmpro-affiliates.php:875
 #: pmpro-affiliates.php:894
+#: pmpro-affiliates.php:1103
 msgid "View Report"
 msgstr ""
 
@@ -1278,6 +1387,7 @@ msgstr ""
 #: pmpro-affiliates.php:865
 #: pmpro-affiliates.php:876
 #: pmpro-affiliates.php:895
+#: pmpro-affiliates.php:1104
 #: classes/class-pmpro-affiliates-member-edit-panel.php:14
 msgid "Edit Affiliate"
 msgstr ""
@@ -1289,6 +1399,7 @@ msgstr ""
 #: pmpro-affiliates.php:873
 #: pmpro-affiliates.php:884
 #: pmpro-affiliates.php:903
+#: pmpro-affiliates.php:1112
 msgid "Affiliate Status"
 msgstr ""
 
@@ -1364,6 +1475,7 @@ msgstr ""
 #: blocks/build/pmpro_affiliates_report/index.js:93
 #: blocks/src/pmpro_affiliates_report/edit.js:86
 #: blocks/src/pmpro_affiliates_report/edit.js:93
+#: adminpages/process-payouts.php:193
 msgid "Total"
 msgstr ""
 
@@ -1392,6 +1504,7 @@ msgstr ""
 #: adminpages/affiliates.php:249
 #: adminpages/affiliates.php:268
 #: adminpages/affiliates.php:292
+#: adminpages/affiliates.php:305
 #, php-format
 msgid "%s User:"
 msgstr ""
@@ -1440,6 +1553,9 @@ msgstr ""
 #: adminpages/affiliates.php:196
 #: adminpages/affiliates.php:215
 #: adminpages/affiliates.php:239
+#: adminpages/affiliates.php:251
+#: adminpages/payouts.php:111
+#: adminpages/process-payouts.php:55
 msgid "Affiliates Area Menu"
 msgstr ""
 
@@ -1453,10 +1569,14 @@ msgstr ""
 #: pmpro-affiliates.php:612
 #: pmpro-affiliates.php:619
 #: pmpro-affiliates.php:637
+#: pmpro-affiliates.php:830
 msgid "Affiliate Settings"
 msgstr ""
 
 #: classes/class-pmpro-affiliates-member-edit-panel.php:8
+#: adminpages/payouts.php:196
+#: adminpages/process-payouts.php:135
+#: adminpages/process-payouts.php:247
 msgid "Affiliate"
 msgstr ""
 
@@ -1487,18 +1607,21 @@ msgstr ""
 #: includes/functions.php:332
 #: includes/functions.php:336
 #: includes/functions.php:342
+#: includes/functions.php:748
 msgid "First page"
 msgstr ""
 
 #: includes/functions.php:336
 #: includes/functions.php:340
 #: includes/functions.php:346
+#: includes/functions.php:752
 msgid "Previous page"
 msgstr ""
 
 #: includes/functions.php:341
 #: includes/functions.php:345
 #: includes/functions.php:351
+#: includes/functions.php:757
 msgid "Current Page"
 msgstr ""
 
@@ -1506,6 +1629,7 @@ msgstr ""
 #: includes/functions.php:347
 #: includes/functions.php:352
 #: includes/functions.php:358
+#: includes/functions.php:764
 #, php-format
 msgid "%1$s of %2$s"
 msgid_plural "%1$s of %2$s"
@@ -1515,18 +1639,21 @@ msgstr[1] ""
 #: includes/functions.php:360
 #: includes/functions.php:366
 #: includes/functions.php:372
+#: includes/functions.php:778
 msgid "Next page"
 msgstr ""
 
 #: includes/functions.php:364
 #: includes/functions.php:370
 #: includes/functions.php:376
+#: includes/functions.php:782
 msgid "Last page"
 msgstr ""
 
 #: pmpro-affiliates.php:612
 #: pmpro-affiliates.php:619
 #: pmpro-affiliates.php:637
+#: pmpro-affiliates.php:830
 msgid "Lightweight Affiliate Tracking Documentation"
 msgstr ""
 
@@ -1534,6 +1661,7 @@ msgstr ""
 #: pmpro-affiliates.php:616
 #: pmpro-affiliates.php:623
 #: pmpro-affiliates.php:641
+#: pmpro-affiliates.php:834
 #, php-format
 msgid "Learn more about %s."
 msgstr ""
@@ -1548,6 +1676,8 @@ msgstr ""
 #: adminpages/affiliates.php:184
 #: adminpages/affiliates.php:144
 #: adminpages/affiliates.php:208
+#: adminpages/affiliates.php:156
+#: adminpages/affiliates.php:220
 #: adminpages/settings.php:42
 msgid "Your session has expired. Please try again."
 msgstr ""
@@ -1568,18 +1698,419 @@ msgid "You do not have permission to view this report."
 msgstr ""
 
 #: adminpages/affiliates.php:155
+#: adminpages/affiliates.php:167
 msgid "Please enter a code."
 msgstr ""
 
 #: adminpages/affiliates.php:159
+#: adminpages/affiliates.php:171
 msgid "That code is already used by another affiliate. Please enter a different code."
 msgstr ""
 
 #: adminpages/affiliates.php:311
+#: adminpages/affiliates.php:324
 #, php-format
 msgid "(Optional) If you are tracking this %s through another system, you can add HTML code here, such as an image tracking pixel, to show on the confirmation page after checkout. JavaScript and iframes are removed when saving. Variables:"
 msgstr ""
 
 #: includes/functions.php:222
+#: includes/functions.php:253
 msgid "Unpaid"
+msgstr ""
+
+#: adminpages/affiliates.php:256
+#: adminpages/payouts.php:116
+#: adminpages/process-payouts.php:60
+msgid "Payouts"
+msgstr ""
+
+#: adminpages/affiliates.php:387
+msgid "Payout Method:"
+msgstr ""
+
+#: adminpages/affiliates.php:390
+msgid "— Not Set —"
+msgstr ""
+
+#: adminpages/affiliates.php:391
+#: adminpages/affiliates.php:563
+#: adminpages/payouts.php:209
+#: adminpages/process-payouts.php:80
+#: adminpages/process-payouts.php:285
+msgid "PayPal"
+msgstr ""
+
+#: adminpages/affiliates.php:392
+#: adminpages/affiliates.php:564
+#: adminpages/payouts.php:210
+#: adminpages/process-payouts.php:81
+#: adminpages/process-payouts.php:286
+msgid "Venmo"
+msgstr ""
+
+#: adminpages/affiliates.php:393
+#: adminpages/affiliates.php:565
+#: adminpages/payouts.php:211
+#: adminpages/process-payouts.php:82
+#: adminpages/process-payouts.php:287
+msgid "Check"
+msgstr ""
+
+#: adminpages/affiliates.php:394
+#: adminpages/process-payouts.php:288
+msgid "Wire Transfer"
+msgstr ""
+
+#: adminpages/affiliates.php:395
+#: adminpages/affiliates.php:567
+#: adminpages/payouts.php:213
+#: adminpages/process-payouts.php:84
+#: adminpages/process-payouts.php:289
+msgid "Other"
+msgstr ""
+
+#: adminpages/affiliates.php:401
+msgid "Payout Account:"
+msgstr ""
+
+#: adminpages/affiliates.php:404
+msgid "PayPal email, Venmo handle, payee name, or other payout identifier."
+msgstr ""
+
+#: adminpages/affiliates.php:477
+msgid "Payout Info"
+msgstr ""
+
+#: adminpages/affiliates.php:566
+#: adminpages/payouts.php:212
+#: adminpages/process-payouts.php:83
+msgid "Wire"
+msgstr ""
+
+#: adminpages/payout-csv.php:16
+#: adminpages/payouts.php:9
+#: adminpages/process-payouts.php:10
+#: pmpro-affiliates.php:425
+#: pmpro-affiliates.php:535
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: adminpages/payout-csv.php:32
+msgid "No payout IDs provided."
+msgstr ""
+
+#: adminpages/payout-csv.php:47
+msgid "No payout records found for the provided IDs."
+msgstr ""
+
+#. translators: 1: date start, 2: date end
+#: adminpages/payout-csv.php:85
+#, php-format
+msgid "Affiliate commission payout %1$s to %2$s"
+msgstr ""
+
+#. translators: %d: number of payouts deleted
+#: adminpages/payouts.php:27
+#, php-format
+msgid "%d payout deleted and its orders unmarked as paid."
+msgid_plural "%d payouts deleted and their orders unmarked as paid."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of payouts that could not be deleted
+#: adminpages/payouts.php:35
+#, php-format
+msgid "%d payout could not be deleted."
+msgid_plural "%d payouts could not be deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: affiliate count, 2: total amount
+#: adminpages/payouts.php:49
+#, php-format
+msgid "Payouts processed for %1$d affiliate(s) totaling %2$s."
+msgstr ""
+
+#: adminpages/payouts.php:59
+msgid "Another payout run is in progress. Wait a moment, then check the payout list before trying again."
+msgstr ""
+
+#: adminpages/payouts.php:61
+msgid "No payouts were created."
+msgstr ""
+
+#: adminpages/payouts.php:63
+msgid "No unpaid commissions found for the selected criteria. No payouts were created."
+msgstr ""
+
+#. translators: %d: number of affiliates skipped
+#: adminpages/payouts.php:73
+#, php-format
+msgid "%d affiliate was not paid because their payout account is missing or does not match the payout method."
+msgid_plural "%d affiliates were not paid because their payout accounts are missing or do not match the payout method."
+msgstr[0] ""
+msgstr[1] ""
+
+#: adminpages/payouts.php:121
+#: pmpro-affiliates.php:383
+#: pmpro-affiliates.php:397
+msgid "Affiliate Payouts"
+msgstr ""
+
+#: adminpages/payouts.php:122
+#: adminpages/process-payouts.php:65
+msgid "Process Payouts"
+msgstr ""
+
+#: adminpages/payouts.php:129
+msgid "Download CSV for this payout run:"
+msgstr ""
+
+#: adminpages/payouts.php:136
+msgid "Download Payout Summary CSV"
+msgstr ""
+
+#: adminpages/payouts.php:155
+msgid "Download PayPal Payouts CSV"
+msgstr ""
+
+#: adminpages/payouts.php:163
+msgid "No payouts have been processed yet."
+msgstr ""
+
+#: adminpages/payouts.php:163
+msgid "Process your first payout now"
+msgstr ""
+
+#: adminpages/payouts.php:172
+#: adminpages/payouts.php:291
+msgid "Bulk Actions"
+msgstr ""
+
+#: adminpages/payouts.php:175
+#: adminpages/payouts.php:294
+msgid "Apply"
+msgstr ""
+
+#. translators: %d: total number of payouts
+#: adminpages/payouts.php:182
+#, php-format
+msgid "%d payout"
+msgid_plural "%d payouts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: adminpages/payouts.php:195
+msgid "ID"
+msgstr ""
+
+#: adminpages/payouts.php:197
+msgid "Amount"
+msgstr ""
+
+#: adminpages/payouts.php:198
+#: adminpages/process-payouts.php:137
+msgid "Method"
+msgstr ""
+
+#: adminpages/payouts.php:199
+msgid "Account Used"
+msgstr ""
+
+#: adminpages/payouts.php:200
+#: adminpages/process-payouts.php:138
+msgid "# Orders"
+msgstr ""
+
+#: adminpages/payouts.php:201
+msgid "Date Range"
+msgstr ""
+
+#: adminpages/payouts.php:202
+msgid "Created By"
+msgstr ""
+
+#: adminpages/payouts.php:219
+msgid "Unknown"
+msgstr ""
+
+#: adminpages/payouts.php:251
+#, php-format
+msgid "ID: %d"
+msgstr ""
+
+#: adminpages/payouts.php:262
+msgid "View Orders"
+msgstr ""
+
+#: adminpages/payouts.php:273
+msgid "CSV"
+msgstr ""
+
+#: adminpages/payouts.php:277
+#, php-format
+msgid "Deleting this payout will unmark %d order(s) as paid. Are you sure?"
+msgstr ""
+
+#: adminpages/process-payouts.php:40
+msgid "No unpaid commissions found for the selected criteria."
+msgstr ""
+
+#. translators: 1: affiliate count, 2: total amount
+#: adminpages/process-payouts.php:111
+#, php-format
+msgid "Ready to pay %1$d affiliate(s) a total of %2$s."
+msgstr ""
+
+#. translators: %d: number of affiliates that will not be paid
+#: adminpages/process-payouts.php:121
+#, php-format
+msgid "%d affiliate will not be paid because their payout account is missing or does not match the payout method. Update the affiliate, then process payouts again."
+msgid_plural "%d affiliates will not be paid because their payout accounts are missing or do not match the payout method. Update the affiliates, then process payouts again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: adminpages/process-payouts.php:136
+#: pmpro-affiliates.php:904
+#: pmpro-affiliates.php:906
+msgid "Payout Account"
+msgstr ""
+
+#: adminpages/process-payouts.php:139
+msgid "Commission Total"
+msgstr ""
+
+#: adminpages/process-payouts.php:163
+msgid "will not be paid"
+msgstr ""
+
+#. translators: %s: the affiliate's saved payout method
+#: adminpages/process-payouts.php:176
+#, php-format
+msgid "Overrides saved method (%s)"
+msgstr ""
+
+#: adminpages/process-payouts.php:180
+msgid "Overrides saved method (none set)"
+msgstr ""
+
+#: adminpages/process-payouts.php:209
+#: adminpages/process-payouts.php:226
+msgid "&larr; Back"
+msgstr ""
+
+#: adminpages/process-payouts.php:211
+msgid "Confirm Payouts"
+msgstr ""
+
+#: adminpages/process-payouts.php:250
+msgid "All Affiliates"
+msgstr ""
+
+#: adminpages/process-payouts.php:260
+msgid "Order Date Start"
+msgstr ""
+
+#: adminpages/process-payouts.php:263
+msgid "Leave blank for no start limit."
+msgstr ""
+
+#: adminpages/process-payouts.php:267
+msgid "Order Date End"
+msgstr ""
+
+#: adminpages/process-payouts.php:270
+msgid "Leave blank for no end limit."
+msgstr ""
+
+#: adminpages/process-payouts.php:274
+msgid "Minimum Payout Amount"
+msgstr ""
+
+#: adminpages/process-payouts.php:277
+msgid "Affiliates with less than this amount will be excluded. Default 0 (include all)."
+msgstr ""
+
+#: adminpages/process-payouts.php:281
+msgid "Payout Method Override"
+msgstr ""
+
+#: adminpages/process-payouts.php:284
+msgid "Use each affiliate's saved method"
+msgstr ""
+
+#: adminpages/process-payouts.php:291
+msgid "Override the payment method for all affiliates in this run."
+msgstr ""
+
+#: adminpages/process-payouts.php:298
+msgid "Cancel"
+msgstr ""
+
+#: adminpages/process-payouts.php:299
+msgid "Preview Payouts"
+msgstr ""
+
+#. translators: 1: affiliate code, 2: payout ID
+#: adminpages/report.php:61
+#, php-format
+msgid "for Payout #%1$d (%2$s)"
+msgstr ""
+
+#: adminpages/report.php:63
+#, php-format
+msgid "Affiliate #%d"
+msgstr ""
+
+#: adminpages/report.php:76
+#, php-format
+msgid "View All Orders for %s"
+msgstr ""
+
+#: adminpages/report.php:102
+#, php-format
+msgid "Date Range: %s"
+msgstr ""
+
+#: adminpages/report.php:109
+msgid "This payout has no orders."
+msgstr ""
+
+#. translators: %s: link to the payout
+#: includes/functions.php:240
+#, php-format
+msgid "Paid (%s)"
+msgstr ""
+
+#: includes/functions.php:241
+#, php-format
+msgid "Payout #%d"
+msgstr ""
+
+#: includes/functions.php:490
+msgid "Failed to create payout record."
+msgstr ""
+
+#: includes/functions.php:654
+msgid "No payout account set"
+msgstr ""
+
+#: includes/functions.php:658
+msgid "Payout account is not a valid PayPal email"
+msgstr ""
+
+#: pmpro-affiliates.php:900
+msgid "PayPal Email"
+msgstr ""
+
+#: pmpro-affiliates.php:901
+msgid "Venmo Handle"
+msgstr ""
+
+#: pmpro-affiliates.php:902
+msgid "Payee Name"
+msgstr ""
+
+#: pmpro-affiliates.php:903
+msgid "Bank Account / Routing Info"
 msgstr ""
